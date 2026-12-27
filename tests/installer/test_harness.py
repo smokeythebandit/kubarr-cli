@@ -12,7 +12,8 @@ from run import Journey, ROOT, admission_config, chart_versions, container_image
 class HarnessTests(unittest.TestCase):
     def test_all_installed_releases_have_unambiguous_pins(self):
         pins = chart_versions((ROOT / "src/charts.rs").read_text())
-        self.assertIn("+", pins["fluent-bit"])
+        # Build metadata survives parsing (fluent-bit 5.2.2 currently has none).
+        self.assertIn("+", pins["postgresql"])
         with self.assertRaises(ValueError):
             chart_versions('"fluent-bit" => "5.1.1+9"')
 
