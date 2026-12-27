@@ -77,24 +77,24 @@ pub fn pinned_version(name: &str, reference: &str) -> Result<Option<&'static str
         return Ok(None);
     }
     let version = match name {
-        "managed-nfs" => "12.0.0+6",
-        "local-path-provisioner" => "0.0.37+2",
-        "cloudnative-pg" => "1.30.1+1",
+        "managed-nfs" => "12.0.0+8",
+        "local-path-provisioner" => "0.0.39",
+        "cloudnative-pg" => "1.30.1+3",
         // The CloudNativePG rewrite: a major bump over the StatefulSet chart.
-        "postgresql" => "16.15.0+17",
-        "fluent-bit" => "5.1.5+16",
-        "victorialogs" => "1.53.0+14",
-        "victoriametrics" => "1.154.1+21",
-        "grafana" => "13.2.4+4",
-        "node-exporter" => "1.10.2+1",
-        "kubarr-flow-exporter" => "0.3.11",
+        "postgresql" => "16.15.0+20",
+        "fluent-bit" => "5.2.2",
+        "victorialogs" => "1.56.0",
+        "victoriametrics" => "1.159.0",
+        "grafana" => "13.4.1",
+        "node-exporter" => "1.13.1+4",
+        "kubarr-flow-exporter" => "0.3.11+3",
         // The first revisions whose spread skips tainted nodes and counts only the
         // pod's own ReplicaSet (matchLabelKeys); the worker's
         // also carries the RBAC the HA reconciler needs.
-        "kubarr-backend" => "0.3.11+4",
-        "kubarr-frontend" => "0.3.11+3",
-        "kubarr-worker" => "0.3.11+5",
-        "openresty" => "1.29.2+5.16",
+        "kubarr-backend" => "0.3.11+7",
+        "kubarr-frontend" => "0.3.11+5",
+        "kubarr-worker" => "0.3.11+8",
+        "openresty" => "1.31.9+3",
         "kubarr-cilium-identities" => "1.20.4",
         _ => return Err(format!("no pinned bootstrap chart version for '{name}'")),
     };
